@@ -61,7 +61,7 @@ int count_words(FILE *fptr)
 
 
 /* tokenize the words and insert them into the BST */
-void token_words(FILE *fptr,Node **root)
+void tokenize_words_fill_tree(FILE *fptr,Node **root)
 {
     char line[100], *token;
     int i = 0,lines = 0;

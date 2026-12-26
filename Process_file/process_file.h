@@ -4,6 +4,6 @@
 #include <stdio.h>
 
 int count_words(FILE *fptr);
-void token_words(FILE *fptr,Node **root);
+void tokenize_words_fill_tree(FILE *fptr,Node **root);
 
 #endif

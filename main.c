@@ -21,7 +21,7 @@ int main(int argc, char *argv[])
     }
     
     Node *root = NULL;
-    token_words(fptr,&root);
+    tokenize_words_fill_tree(fptr,&root);
     
     print_inorder(root);
 
