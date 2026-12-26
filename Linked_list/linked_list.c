@@ -138,6 +138,26 @@ void print_list(ListNode *first)
     printf("--------------------------\n");
 }
 
+void print_indexes(ListNode *first) {
+    if (first == NULL) {
+        printf("Empty list");
+        return;
+    }
+    ListNode *curr = first;
+
+    while (1)
+    {
+        printf("%d",curr->value);
+        if (curr->next == NULL)
+        {
+            break;
+        }
+        printf(", ");
+        curr = curr->next;
+    }
+    printf("\n");
+}
+
 void free_list(ListNode *head)
 {
     if (head == NULL)

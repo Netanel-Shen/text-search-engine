@@ -3,6 +3,7 @@
 #include "BST/BST.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 int main(int argc, char *argv[])
 {
@@ -22,10 +23,30 @@ int main(int argc, char *argv[])
     
     Node *root = NULL;
     tokenize_words_fill_tree(fptr,&root);
+    printf("Index created successfully.\n");
+
+    char word[20] = "";
     
-    print_inorder(root);
+    while (strcmp(word,"exit") != 0) {
+        printf("Enter a word: ");
+        scanf("%s",word);
+        Node *nodeWord = search(root,word);
+        if (nodeWord == NULL) {
+            printf("Word not found\n");
+            continue;
+        }
+        printf("Found at indexes: ");
+        print_indexes(nodeWord->wordList);
+    }
+
+
+
+    
+    //print_inorder(root);
 
     rewind(fptr);
+
+
 
     fclose(fptr);
     free_tree(root);

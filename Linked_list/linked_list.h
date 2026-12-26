@@ -16,6 +16,7 @@ void insert_item(ListNode **head, int value);
 
 
 void print_list(ListNode *ListNode);
+void print_indexes(ListNode *first);
 void free_list(ListNode *head);
 
 
