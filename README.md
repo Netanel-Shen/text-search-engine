@@ -95,7 +95,6 @@ make clean
 
 - Self-balancing BST (AVL tree)
 - Multiple file support
-- Phrase searching
 - Search performance benchmarking
 - Improved tokenization
 
