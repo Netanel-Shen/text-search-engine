@@ -1,0 +1,27 @@
+CC = gcc
+CFLAGS = -std=c17 -Wall -Wextra -Wpedantic -Wshadow -Wconversion -Wstrict-prototypes -Wwrite-strings
+
+BUILD = build
+
+main: $(BUILD)/main.o $(BUILD)/BST.o $(BUILD)/linked_list.o $(BUILD)/process_file.o
+	$(CC) $^ -o main
+
+$(BUILD):
+	mkdir -p $(BUILD)
+
+$(BUILD)/main.o: main.c | $(BUILD)
+	$(CC) $(CFLAGS) -c main.c -o $@
+
+$(BUILD)/BST.o: BST/BST.c BST/BST.h | $(BUILD)
+	$(CC) $(CFLAGS) -c BST/BST.c -o $@
+
+$(BUILD)/linked_list.o: Linked_list/linked_list.c Linked_list/linked_list.h | $(BUILD)
+	$(CC) $(CFLAGS) -c Linked_list/linked_list.c -o $@
+
+$(BUILD)/process_file.o: Process_file/process_file.c Process_file/process_file.h | $(BUILD)
+	$(CC) $(CFLAGS) -c Process_file/process_file.c -o $@
+
+.PHONY: clean
+
+clean:
+	rm -rf $(BUILD) main
