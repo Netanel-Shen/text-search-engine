@@ -19,8 +19,6 @@ an inverted index for efficient word searches.
 - Tracking word occurrences using linked lists.
 - Interactive word search.
 - Case-insensitive search.
-- Improved error handling and memory management.
-- Integration tests and performance analysis.
 
 ## Architecture
 
@@ -95,8 +93,6 @@ make clean
 
 - Self-balancing BST (AVL tree)
 - Multiple file support
-- Search performance benchmarking
-- Improved tokenization
 
 ## Project Status
 
