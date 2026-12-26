@@ -3,6 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
+
 int count_words(FILE *fptr)
 {
     int word_count = 0;

@@ -5,13 +5,6 @@
 #include <stdbool.h>
 #include <string.h>
 
-#define DEBUG1
-
-/*#########################################*/
-// My Binary Search Tree implementation.
-// all code was written by me.
-// tests written by ChatGPT.
-/*#########################################*/
 
 Node *create_node(const char *string)
 {
