@@ -1,8 +1,9 @@
 #ifndef READ_FILE_H
 #define READ_FILE_H
+#include "../BST/BST.h"
 #include <stdio.h>
 
 int count_words(FILE *fptr);
-char **token_words(FILE *fptr,char **arr);
+void token_words(FILE *fptr,Node **root);
 
 #endif

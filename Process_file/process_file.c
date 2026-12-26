@@ -1,4 +1,5 @@
 #include "process_file.h"
+#include "../BST/BST.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -35,25 +36,47 @@ int count_words(FILE *fptr)
     return word_count;
 }
 
-char **token_words(FILE *fptr,char **arr)
+// char **token_words(FILE *fptr,char **arr)
+// {
+//     char line[50], *token;
+//     int i = 0,lines = 0;
+
+//     while (fgets(line, sizeof(line), fptr))
+//     {
+//         token = strtok(line, " ,.[];:?!\n");
+
+//         do
+//         {
+//             // printf("%s\n", token);
+//             arr[i] = malloc(strlen(token) + 1);
+//             strcpy(arr[i],token);
+//             i++;
+
+//         } while ((token = strtok(NULL, " ,.[];:?!\n")));
+//         lines++;
+//     }
+
+//     return arr;
+// }
+
+
+/* tokenize the words and insert them into the BST */
+void token_words(FILE *fptr,Node **root)
 {
-    char line[50], *token;
+    char line[100], *token;
     int i = 0,lines = 0;
 
     while (fgets(line, sizeof(line), fptr))
     {
         token = strtok(line, " ,.[];:?!\n");
-
         do
         {
             // printf("%s\n", token);
-            arr[i] = malloc(strlen(token) + 1);
-            strcpy(arr[i],token);
+            insert(root,token);
             i++;
 
         } while ((token = strtok(NULL, " ,.[];:?!\n")));
         lines++;
     }
 
-    return arr;
 }
