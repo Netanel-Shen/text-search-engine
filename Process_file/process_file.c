@@ -64,7 +64,7 @@ int count_words(FILE *fptr)
 void tokenize_words_fill_tree(FILE *fptr,Node **root)
 {
     char line[100], *token;
-    int i = 0,lines = 0;
+    int index = 0,lines = 0;
 
     while (fgets(line, sizeof(line), fptr))
     {
@@ -72,8 +72,8 @@ void tokenize_words_fill_tree(FILE *fptr,Node **root)
         do
         {
             // printf("%s\n", token);
-            insert(root,token);
-            i++;
+            insert(root,token,index);
+            index++;
 
         } while ((token = strtok(NULL, " ,.[];:?!\n")));
         lines++;

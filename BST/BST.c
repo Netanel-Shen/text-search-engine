@@ -6,7 +6,7 @@
 #include <string.h>
 
 
-Node *create_node(const char *string)
+Node *create_node(const char *string,int index)
 {
     // creating a node
     Node *node = malloc(sizeof(*node));
@@ -26,27 +26,35 @@ Node *create_node(const char *string)
     strcpy(node->string,string);
     node->left = NULL;
     node->right = NULL;
+    node->wordList = create_list(index);
+    node->wordList->next = NULL;
 
     return node;
 }
 
-void insert(Node **root,const char *string)
+void insert(Node **root,const char *string,int index)
 {
     // check if root is null, ie tree is empty, the new node become the root
     if (*root == NULL)
     {
-        *root = create_node(string);
+        *root = create_node(string,index);
         return;
     }
 
     if (strcmp(string, (*root)->string) < 0)
     {
-        insert(&((*root)->left), string);
+        insert(&((*root)->left), string,index);
     }
     else if (strcmp(string,(*root)->string) > 0)
     {
-        insert(&((*root)->right), string);
+        insert(&((*root)->right), string,index);
     }
+    else if (strcmp(string,(*root)->string) == 0) {
+        append_item(&((*root)->wordList),index);
+    }
+    
+    
+
 }
 
 Node *search(Node *root,const char *string)
@@ -80,6 +88,7 @@ void print_inorder(Node *root)
     }
     print_inorder(root->left);
     printf("%s\n", root->string);
+    print_list(root->wordList);
     print_inorder(root->right);
 }
 
@@ -92,6 +101,7 @@ void free_tree(Node *root)
     free_tree(root->left);
     free_tree(root->right);
     free(root->string);
+    free_list(root->wordList);
 
     free(root);
 }

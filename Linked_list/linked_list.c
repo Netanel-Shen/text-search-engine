@@ -41,6 +41,7 @@ void append_item(ListNode **head, int value)
     ListNode *node = malloc(sizeof(ListNode));
     node->value = value;
     curr->next = node;
+    
     node->next = NULL;
 }
 
@@ -151,7 +152,6 @@ void free_list(ListNode *head)
 
         ListNode *temp = curr->next;
 
-        printf("freed a node\n");
         free(curr);
         if (temp == NULL)
         {

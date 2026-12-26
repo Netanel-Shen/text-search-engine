@@ -11,8 +11,8 @@ typedef struct Node
 
 } Node;
 
-Node *create_node(const char* string);
-void insert(Node **root,const char* string);
+Node *create_node(const char* string,int index);
+void insert(Node **root,const char* string,int index);
 void delete_node(Node **root,const char* string);
 
 Node *search(Node *root,const char* string);
