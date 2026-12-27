@@ -21,7 +21,13 @@ $(BUILD)/linked_list.o: Linked_list/linked_list.c Linked_list/linked_list.h | $(
 $(BUILD)/process_file.o: Process_file/process_file.c Process_file/process_file.h | $(BUILD)
 	$(CC) $(CFLAGS) -c Process_file/process_file.c -o $@
 
+.PHONY: test
 .PHONY: clean
+
+
+test: $(BUILD)/BST.o $(BUILD)/linked_list.o $(BUILD)/process_file.o
+	$(CC) $(CFLAGS) tests/test_project.c $^ -o $(BUILD)/test_project
+	./$(BUILD)/test_project
 
 clean:
 	rm -rf $(BUILD) main

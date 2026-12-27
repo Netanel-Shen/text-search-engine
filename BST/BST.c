@@ -198,6 +198,7 @@ void delete_node(Node **root,const char *string)
     // delete node with no children (leaf)
     if ((*root)->string == string && !left && !right)
     {
+        free_list((*root)->wordList);
         free(*root);
         *root = NULL;
         return;
@@ -216,7 +217,7 @@ void delete_node(Node **root,const char *string)
         {
             next = (*root)->right;
         }
-
+        free_list((*root)->wordList);
         free(*root);
         *root = next;
         return;
