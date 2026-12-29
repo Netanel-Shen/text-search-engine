@@ -83,14 +83,6 @@ To remove generated build files:
 make clean
 ```
 
-## Performance
-
-Let `U` be the number of unique indexed words, `h` the height of the BST, and `k` the number of occurrences of a queried word.
-
-- Lookup requires O(h) string comparisons, plus O(k) to print all matching positions.
-- A reasonably distributed BST can have logarithmic height, but an unbalanced tree may degrade to O(U).
-- The current linked list implementation appends occurrences by traversing the list, which can become expensive for frequently repeated words.
-
 ## Current Limitations and Future Improvements
 
 - Supports one input file per run and keeps the index in memory.
