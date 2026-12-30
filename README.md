@@ -1,22 +1,19 @@
 # Text Search Engine
 
-A lightweight command-line text search engine written in C17. It builds an in-memory inverted index using a binary search tree (BST) and singly linked lists, allowing multiple word searches without rescanning the input file.
+A simple text search engine written in C. I built this project to practice data structures, pointers, dynamic memory allocation, and working with files in C.
 
-## Features
+## What does it do?
 
-- Reads and tokenizes a text file.
-- Builds an inverted index with one BST node per unique word.
-- Stores all zero-based word positions in linked lists, including repeated occurrences.
-- Supports interactive, exact-word searches and reports matching positions.
-- Uses dynamic memory allocation and releases the index on normal program exit.
-- Includes automated unit and integration tests using `assert`.
-- Uses GNU Make to automate compilation and testing.
+- Reads a text file and indexes its words.
+- Searches for a word and displays all the positions where it appears.
+- Displays statistics such as the number of words and lines, the longest word, its length, and its positions.
+- Provides a simple menu for searching, viewing statistics, and exiting.
 
-## Architecture
+## How it works
 
-The input file is tokenized once when the program starts. Each distinct word is stored in a BST node, and its linked list contains the positions where that word appears in the file.
+The program uses a binary search tree (BST) to store unique words. Each node has a linked list that stores all the positions of that word in the file.
 
-For example, the text `hello world hello` produces:
+For example, given the text `hello world hello`, the tree looks like this:
 
 ```text
 hello -> [0, 2]
@@ -24,29 +21,26 @@ hello -> [0, 2]
      world -> [1]
 ```
 
-Repeated queries search the in-memory tree rather than reading the original file again.
+The file is indexed when the program starts, so it doesn't need to read the file again every time you search for a word. Word positions start at 0.
 
 ## Project Structure
 
 ```text
 text-search-engine/
-|-- BST/              # Binary search tree and word index
-|-- Linked_list/      # Word occurrence lists
-|-- Process_file/     # File processing and tokenization
-|-- tests/            # Automated unit and integration tests
-|-- main.c            # Command-line interface and program entry point
-|-- makefile          # Build and test targets
-|-- text.txt          # Example input file
+|-- BST/              # Binary search tree
+|-- Linked_list/      # Linked list of word positions
+|-- Process_file/     # Reading and indexing the file
+|-- interface/        # Menu and user input
+|-- tests/            # Automated tests
+|-- main.c            # Main program
+|-- makefile          # Compilation and testing
+|-- text.txt          # Example text file
 `-- build/            # Generated build files
 ```
 
-## Requirements
+## How to run
 
-- GCC with C17 support
-- GNU Make
-- Linux or Windows Subsystem for Linux (WSL)
-
-## Build and Run
+You need GCC and Make installed on Linux or WSL.
 
 ```bash
 git clone https://github.com/Netanel-Shen/text-search-engine.git
@@ -55,42 +49,33 @@ make
 ./main text.txt
 ```
 
-Enter a word to search the indexed file. For example, using the included sample file:
+After indexing the file, the program displays the following menu:
 
 ```text
-Index created successfully.
-Enter a word: you
-Found at indexes: 3, 8
-Enter a word: missing
-Word not found
+[1] Search word
+[2] Show stats
+[3] Exit
+Your choice:
 ```
 
-Word positions are zero-based. Type `exit` to terminate the program.
+You can also use your own text file instead of `text.txt`.
 
-## Testing
+## Tests
 
-Run the automated tests:
+The project includes 10 automated tests for the linked list, BST, and file indexing.
 
 ```bash
 make test
 ```
 
-The test suite contains 10 unit and integration tests covering linked list operations, BST insertion and search, repeated words, file indexing, empty trees, and empty files.
+The file-indexing tests still need to be updated to match the new `fill_tree` function name.
 
-To remove generated build files:
+## Future improvements
 
-```bash
-make clean
-```
+- Improve error handling and memory management.
+- Support longer words and lines, and handle empty lines safely.
+- Make searches case-insensitive.
+- Improve statistics and add more tests.
+- Balance the BST to improve search performance in the worst case.
 
-## Current Limitations and Future Improvements
-
-- Supports one input file per run and keeps the index in memory.
-- Searches are currently case-sensitive.
-- Improve handling of long input, empty lines, and allocation failures.
-- Improve occurrence insertion performance and add more edge-case tests.
-- Add a self-balancing tree (AVL) and support for multiple files.
-
-## Project Status
-
-The core indexing and interactive search functionality is implemented. The project remains in active development, with a focus on robustness, testing, and performance.
+This project is still in development.
