@@ -140,7 +140,7 @@ void test_file_indexing(void)
 
     Node *root = NULL;
 
-    tokenize_words_fill_tree(file, &root);
+    fill_tree(file, &root);
 
     assert(tree_size(root) == 2);
 
@@ -168,7 +168,7 @@ void test_empty_file(void)
 
     Node *root = NULL;
 
-    tokenize_words_fill_tree(file, &root);
+    fill_tree(file, &root);
 
     assert(root == NULL);
 
