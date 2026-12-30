@@ -4,79 +4,71 @@
 #include <stdlib.h>
 #include <string.h>
 
+int index, lines;
+size_t max_length;
+char *word;
 
-int count_words(FILE *fptr)
-{
-    int word_count = 0;
-    int flag = 0;
-    int done = 0;
-    char ch;
-
-    while ((ch = (char) getc(fptr)) != EOF)
-    {
-        // if we read a letter or '`' reset flag and done
-        if ((ch >= 65 && ch <= 90) || (ch >= 96 && ch <= 122) || ch == 39)
-        {
-            flag = 0;
-            done = 0;
-        }
-        else
-        {
-            flag = 1;
-        }
-        // if we didnt read a letter we finished the first word, increase word count and set done.
-        if (flag && !done)
-        {
-            word_count++;
-            done = 1;
-        }
-    }
-
-    // printf("words: %d\n", words);
-    return word_count;
-}
-
-// char **token_words(FILE *fptr,char **arr)
-// {
-//     char line[50], *token;
-//     int i = 0,lines = 0;
-
-//     while (fgets(line, sizeof(line), fptr))
-//     {
-//         token = strtok(line, " ,.[];:?!\n");
-
-//         do
-//         {
-//             // printf("%s\n", token);
-//             arr[i] = malloc(strlen(token) + 1);
-//             strcpy(arr[i],token);
-//             i++;
-
-//         } while ((token = strtok(NULL, " ,.[];:?!\n")));
-//         lines++;
-//     }
-
-//     return arr;
-// }
-
+static void update_longest(size_t length, char *token);
 
 /* tokenize the words and insert them into the BST */
-void tokenize_words_fill_tree(FILE *fptr,Node **root)
+void fill_tree(FILE *fptr, Node **root)
 {
     char line[100], *token;
-    int index = 0,lines = 0;
+    index = 0;
+    lines = 0;
 
     while (fgets(line, sizeof(line), fptr))
     {
         token = strtok(line, " ,.[];:?!\n");
         do
         {
-            // printf("%s\n", token);
-            insert(root,token,index);
+            insert(root, token, index);
             index++;
+
+            size_t length = strlen(token);
+            if (length > max_length)
+            {
+                update_longest(length, token);
+            }
 
         } while ((token = strtok(NULL, " ,.[];:?!\n")));
         lines++;
     }
 
 }
+
+static void update_longest(size_t length, char *token)
+{
+    char *temp = realloc(word, length + 1);
+
+    if (temp == NULL)
+    {
+        perror("realloc");
+        exit(EXIT_FAILURE);
+    }
+
+    word = temp;
+    strcpy(word, token);
+    max_length = length;
+}
+
+
+int get_total(void)
+{
+    return index;
+}
+
+int get_lines(){
+    return lines;
+}
+
+size_t get_max_length(void)
+{
+    return max_length;
+}
+
+const char *get_longest_word(void)
+{
+    return word;
+}
+

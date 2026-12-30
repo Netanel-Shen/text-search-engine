@@ -5,8 +5,7 @@
 #include <stdbool.h>
 #include <string.h>
 
-
-Node *create_node(const char *string,int index)
+Node *create_node(const char *string, int index)
 {
     // creating a node
     Node *node = malloc(sizeof(*node));
@@ -19,11 +18,12 @@ Node *create_node(const char *string,int index)
 
     // assign the data to node's data, assign NULL to left and right
     node->string = malloc(sizeof(char) * strlen(string) + 1);
-    if (node->string == NULL) {
+    if (node->string == NULL)
+    {
         free(node);
         return NULL;
     }
-    strcpy(node->string,string);
+    strcpy(node->string, string);
     node->left = NULL;
     node->right = NULL;
     node->wordList = create_list(index);
@@ -32,32 +32,30 @@ Node *create_node(const char *string,int index)
     return node;
 }
 
-void insert(Node **root,const char *string,int index)
+void insert(Node **root, const char *string, int index)
 {
     // check if root is null, ie tree is empty, the new node become the root
     if (*root == NULL)
     {
-        *root = create_node(string,index);
+        *root = create_node(string, index);
         return;
     }
 
     if (strcmp(string, (*root)->string) < 0)
     {
-        insert(&((*root)->left), string,index);
+        insert(&((*root)->left), string, index);
     }
-    else if (strcmp(string,(*root)->string) > 0)
+    else if (strcmp(string, (*root)->string) > 0)
     {
-        insert(&((*root)->right), string,index);
+        insert(&((*root)->right), string, index);
     }
-    else if (strcmp(string,(*root)->string) == 0) {
-        append_item(&((*root)->wordList),index);
+    else if (strcmp(string, (*root)->string) == 0)
+    {
+        append_item(&((*root)->wordList), index);
     }
-    
-    
-
 }
 
-Node *search(Node *root,const char *string)
+Node *search(Node *root, const char *string)
 {
 
     if (root == NULL)
@@ -65,7 +63,7 @@ Node *search(Node *root,const char *string)
         return NULL;
     }
 
-    else if (strcmp(root->string,string) == 0)
+    else if (strcmp(root->string, string) == 0)
     {
         return root;
     }
@@ -149,16 +147,6 @@ int tree_size(Node *root)
     return 1 + tree_size(root->left) + tree_size(root->right);
 }
 
-// int tree_sum(Node *root)
-// {
-//     if (root == NULL)
-//     {
-//         return 0;
-//     }
-
-//     return root->data + tree_sum(root->left) + tree_sum(root->right);
-// }
-
 int count_leaves(Node *root)
 {
     if (root == NULL)
@@ -185,7 +173,7 @@ int tree_height(Node *root)
     return left > right ? left : right;
 }
 
-void delete_node(Node **root,const char *string)
+void delete_node(Node **root, const char *string)
 {
     if ((*root) == NULL)
     {

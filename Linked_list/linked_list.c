@@ -3,7 +3,6 @@
 #include <stdlib.h>
 #include <assert.h>
 
-
 ListNode *create_list(int value)
 {
     ListNode *head = malloc(sizeof(*head));
@@ -41,7 +40,7 @@ void append_item(ListNode **head, int value)
     ListNode *node = malloc(sizeof(ListNode));
     node->value = value;
     curr->next = node;
-    
+
     node->next = NULL;
 }
 
@@ -49,14 +48,14 @@ void append_item(ListNode **head, int value)
 void insert_item(ListNode **head, int value)
 {
 
-    if ((*head) == NULL) {
+    if ((*head) == NULL)
+    {
         ListNode *node = malloc(sizeof(ListNode));
         *head = node;
         (*head)->value = value;
         (*head)->next = NULL;
         return;
     }
-
 
     ListNode *curr = *head;
     ListNode *node = malloc(sizeof(ListNode));
@@ -119,7 +118,8 @@ void delete_item(ListNode **head, int value)
 
 void print_list(ListNode *first)
 {
-    if (first == NULL) {
+    if (first == NULL)
+    {
         printf("Empty list");
         return;
     }
@@ -138,8 +138,10 @@ void print_list(ListNode *first)
     printf("--------------------------\n");
 }
 
-void print_indexes(ListNode *first) {
-    if (first == NULL) {
+void print_indexes(ListNode *first)
+{
+    if (first == NULL)
+    {
         printf("Empty list");
         return;
     }
@@ -147,7 +149,7 @@ void print_indexes(ListNode *first) {
 
     while (1)
     {
-        printf("%d",curr->value);
+        printf("%d", curr->value);
         if (curr->next == NULL)
         {
             break;
