@@ -30,7 +30,7 @@ void print_stats(Node *root)
            "Total words", "Total lines", "Longest word", "Length", "Index");
 
     printf("%-15d %-15d %-25s %-12zu",
-           get_total() - 1,
+           get_total(),
            get_lines(),
            get_longest_word(),
            get_max_length());

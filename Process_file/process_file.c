@@ -19,7 +19,7 @@ void fill_tree(FILE *fptr, Node **root)
 
     while (fgets(line, sizeof(line), fptr))
     {
-        token = strtok(line, " ,.[];:?!\n");
+        token = strtok(line, " ,.[];:\"?!\n");
         do
         {
             insert(root, token, index);
@@ -31,7 +31,7 @@ void fill_tree(FILE *fptr, Node **root)
                 update_longest(length, token);
             }
 
-        } while ((token = strtok(NULL, " ,.[];:?!\n")));
+        } while ((token = strtok(NULL, " ,.[];:\"?!\n")));
         lines++;
     }
 
